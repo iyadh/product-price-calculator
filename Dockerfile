@@ -1,15 +1,13 @@
-# Step 1: Build the application
-FROM node:18-alpine AS build-stage
+# --- build ---
+FROM oven/bun:1-alpine AS build
 WORKDIR /app
-COPY package.json yarn.lock ./
-RUN yarn install
+COPY package.json bun.lock ./
+RUN bun install --frozen-lockfile
 COPY . .
-RUN yarn build
+RUN bun run build
 
-# Step 2: Serve the application using a static server
-FROM node:18-alpine as serve-stage
-WORKDIR /app
-COPY --from=build-stage /app/dist /app
-RUN yarn global add serve
-EXPOSE 8001
-CMD ["serve", "-s", ".", "-l", "8001"]
+# --- serve ---
+FROM caddy:2-alpine
+COPY Caddyfile /etc/caddy/Caddyfile
+COPY --from=build /app/dist /srv
+EXPOSE 80

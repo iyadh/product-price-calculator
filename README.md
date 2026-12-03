@@ -13,23 +13,23 @@ Demo on [Vercel](https://product-price-calculator.vercel.app/)
 ## Project Setup
 
 ```sh
-yarn
+bun install
 ```
 
 ### Compile and Hot-Reload for Development
 
 ```sh
-yarn dev
+bun run dev
 ```
 
 ### Type-Check, Compile and Minify for Production
 
 ```sh
-yarn build
+bun run build
 ```
 
 ### Lint with [ESLint](https://eslint.org/)
 
 ```sh
-yarn lint
+bun run lint
 ```
